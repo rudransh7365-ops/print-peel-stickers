@@ -27,6 +27,8 @@ export const Route = createFileRoute("/")({
         content:
           "Bold laminated stickers and self-adhesive posters. Print it. Peel it. Make it yours.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Home,

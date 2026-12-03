@@ -14,6 +14,8 @@ export const Route = createFileRoute("/terms")({
         property: "og:description",
         content: "Terms and conditions for using the PRINT&PEEL website.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: TermsPage,

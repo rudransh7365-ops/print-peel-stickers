@@ -17,6 +17,8 @@ export const Route = createFileRoute("/cart")({
         property: "og:description",
         content: "Review your stickers and self-adhesive posters before checkout.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: CartPage,

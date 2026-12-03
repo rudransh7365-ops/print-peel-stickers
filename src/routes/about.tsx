@@ -16,6 +16,8 @@ export const Route = createFileRoute("/about")({
         property: "og:description",
         content: "Premium laminated stickers, self-adhesive posters and custom prints.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: AboutPage,

@@ -138,6 +138,16 @@ import andromedaGalaxySticker1 from "@/assets/andromeda-galaxy-sticker-1.jpg.ass
 import gymModeOnSticker1 from "@/assets/gym-mode-on-sticker-1.jpg.asset.json";
 import noDaysOffSticker1 from "@/assets/no-days-off-sticker-1.jpg.asset.json";
 import redBullSticker1 from "@/assets/red-bull-sticker-1.jpg.asset.json";
+import bugattiChironEagleSticker1 from "@/assets/bugatti-chiron-eagle-sticker-1.jpg.asset.json";
+import bugattiChironFrontSticker2 from "@/assets/bugatti-chiron-front-sticker-1.jpg.asset.json";
+import lamborghiniHuracanStoSticker1 from "@/assets/lamborghini-huracan-sto-violet-sticker-1.jpg.asset.json";
+import redElectricGuitarSticker1 from "@/assets/red-electric-guitar-sticker-1.jpg.asset.json";
+import thalaForeverDhoniSticker1 from "@/assets/thala-forever-dhoni-sticker-1.jpg.asset.json";
+import dhoniJerseyNo7Sticker2 from "@/assets/dhoni-jersey-number-7-sticker-1.jpg.asset.json";
+import narutoTeamSticker1 from "@/assets/naruto-team-sticker-1.jpg.asset.json";
+import dontTouchMyBikeWarningSticker1 from "@/assets/dont-touch-my-bike-warning-sticker-1.jpg.asset.json";
+import viratKohli18Sticker1 from "@/assets/virat-kohli-18-sticker-1.jpg.asset.json";
+import vintageMusicNotesSticker1 from "@/assets/vintage-music-notes-sticker-1.jpg.asset.json";
 
 export type Category = "stickers" | "posters";
 
@@ -2110,6 +2120,126 @@ export const PRODUCTS: Product[] = [
     sizes: STICKER_SIZES,
     images: [redBullSticker1.url],
     tags: ["Red Bull", "Energy Drink", "Racing", "Logo"],
+    recentlyAdded: true,
+  },
+  {
+    id: "bugatti-chiron-sticker-1",
+    name: "Bugatti Chiron Sticker #1",
+    category: "stickers",
+    types: ["cars"],
+    description: STICKER_DESC,
+    price: 10,
+    sizes: STICKER_SIZES,
+    images: [bugattiChironEagleSticker1.url],
+    tags: ["Bugatti", "Chiron", "Hypercar", "Cars"],
+    recentlyAdded: true,
+  },
+  {
+    id: "bugatti-chiron-sticker-2",
+    name: "Bugatti Chiron Sticker #2",
+    category: "stickers",
+    types: ["cars"],
+    description: STICKER_DESC,
+    price: 10,
+    sizes: STICKER_SIZES,
+    images: [bugattiChironFrontSticker2.url],
+    tags: ["Bugatti", "Chiron", "Front View", "Cars"],
+    recentlyAdded: true,
+  },
+  {
+    id: "lamborghini-huracan-sto-sticker-1",
+    name: "Lamborghini Huracán STO Sticker #1",
+    category: "stickers",
+    types: ["cars"],
+    description: STICKER_DESC,
+    price: 10,
+    sizes: STICKER_SIZES,
+    images: [lamborghiniHuracanStoSticker1.url],
+    tags: ["Lamborghini", "Huracán STO", "Supercar", "Racing"],
+    recentlyAdded: true,
+  },
+  {
+    id: "red-electric-guitar-sticker-1",
+    name: "Red Electric Guitar Sticker #1",
+    category: "stickers",
+    types: ["music"],
+    description: STICKER_DESC,
+    price: 10,
+    sizes: STICKER_SIZES,
+    images: [redElectricGuitarSticker1.url],
+    tags: ["Electric Guitar", "Music", "Rock", "Instrument"],
+    recentlyAdded: true,
+  },
+  {
+    id: "ms-dhoni-sticker-1",
+    name: "MS Dhoni Sticker #1 — Thala Forever",
+    category: "stickers",
+    types: ["sports"],
+    description: STICKER_DESC,
+    price: 10,
+    sizes: STICKER_SIZES,
+    images: [thalaForeverDhoniSticker1.url],
+    tags: ["MS Dhoni", "Thala Forever", "Cricket", "India"],
+    recentlyAdded: true,
+  },
+  {
+    id: "ms-dhoni-sticker-2",
+    name: "MS Dhoni Sticker #2 — Jersey No. 7",
+    category: "stickers",
+    types: ["sports"],
+    description: STICKER_DESC,
+    price: 10,
+    sizes: STICKER_SIZES,
+    images: [dhoniJerseyNo7Sticker2.url],
+    tags: ["MS Dhoni", "Number 7", "Cricket", "India"],
+    recentlyAdded: true,
+  },
+  {
+    id: "naruto-team-sticker-1",
+    name: "Naruto Team Sticker #1",
+    category: "stickers",
+    types: ["anime"],
+    description: STICKER_DESC,
+    price: 10,
+    sizes: STICKER_SIZES,
+    images: [narutoTeamSticker1.url],
+    tags: ["Naruto", "Team 7", "Anime", "Shinobi"],
+    recentlyAdded: true,
+  },
+  {
+    id: "dont-touch-my-bike-sticker-1",
+    name: "Don't Touch My Bike Sticker #1",
+    category: "stickers",
+    types: ["cars", "typography"],
+    description: STICKER_DESC,
+    price: 10,
+    sizes: STICKER_SIZES,
+    images: [dontTouchMyBikeWarningSticker1.url],
+    tags: ["Bike", "Warning", "Motorcycle", "Typography"],
+    recentlyAdded: true,
+  },
+  {
+    id: "virat-kohli-18-sticker-1",
+    name: "Virat Kohli Jersey #18 Sticker #1",
+    category: "stickers",
+    types: ["sports"],
+    description: STICKER_DESC,
+    price: 10,
+    sizes: STICKER_SIZES,
+    images: [viratKohli18Sticker1.url],
+    tags: ["Virat Kohli", "Number 18", "Cricket", "India"],
+    recentlyAdded: true,
+  },
+  {
+    id: "vintage-music-notes-sticker-1",
+    name: "Vintage Music Notes Sticker #1",
+    category: "stickers",
+    types: ["music"],
+    description: STICKER_DESC,
+    price: 10,
+    sizes: STICKER_SIZES,
+    images: [vintageMusicNotesSticker1.url],
+    tags: ["Music", "Musical Notes", "Vintage", "Instrument"],
     recentlyAdded: true,
   },
 ];

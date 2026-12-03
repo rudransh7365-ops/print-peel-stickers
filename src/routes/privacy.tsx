@@ -14,6 +14,8 @@ export const Route = createFileRoute("/privacy")({
         property: "og:description",
         content: "How PRINT&PEEL collects, uses and protects your personal data.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: PrivacyPage,

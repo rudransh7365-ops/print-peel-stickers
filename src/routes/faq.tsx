@@ -11,6 +11,8 @@ export const Route = createFileRoute("/faq")({
       },
       { property: "og:title", content: "FAQ — PRINT&PEEL" },
       { property: "og:description", content: "Sizes, durability, custom orders and delivery." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: () => (

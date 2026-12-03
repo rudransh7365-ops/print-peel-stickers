@@ -14,6 +14,8 @@ export const Route = createFileRoute("/refunds")({
         property: "og:description",
         content: "Returns, refunds and cancellation policy for PRINT&PEEL.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: RefundsPage,

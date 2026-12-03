@@ -18,6 +18,17 @@ export const Route = createFileRoute("/product/$productId")({
       return {
         meta: [
           { title: "Product unavailable — PRINT&PEEL" },
+          {
+            name: "description",
+            content: "This design is not currently available in the PRINT&PEEL catalog.",
+          },
+          { property: "og:title", content: "Product unavailable — PRINT&PEEL" },
+          {
+            property: "og:description",
+            content: "This design is not currently available in the PRINT&PEEL catalog.",
+          },
+          { property: "og:type", content: "website" },
+          { name: "twitter:card", content: "summary" },
           { name: "robots", content: "noindex" },
         ],
       };
@@ -30,6 +41,8 @@ export const Route = createFileRoute("/product/$productId")({
         { name: "description", content: product.description },
         { property: "og:title", content: title },
         { property: "og:description", content: product.description },
+        { property: "og:type", content: "product" },
+        { name: "twitter:card", content: "summary" },
       ],
     };
   },

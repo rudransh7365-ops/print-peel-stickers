@@ -13,6 +13,8 @@ export const Route = createFileRoute("/wishlist")({
       },
       { property: "og:title", content: "Wishlist — PRINT&PEEL" },
       { property: "og:description", content: "Your saved stickers and self-adhesive posters." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: WishlistPage,

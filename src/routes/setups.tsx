@@ -15,6 +15,8 @@ export const Route = createFileRoute("/setups")({
         property: "og:description",
         content: "See how our sticker designs look on laptops, bottles, notebooks and walls.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: SetupsPage,

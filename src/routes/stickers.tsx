@@ -15,6 +15,8 @@ export const Route = createFileRoute("/stickers")({
         property: "og:description",
         content: "Anime, football, typography and minimal stickers on premium laminated vinyl.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: () => (

@@ -14,6 +14,8 @@ export const Route = createFileRoute("/shipping")({
         property: "og:description",
         content: "Dispatch timelines, shipping rates and delivery information.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: ShippingPage,
