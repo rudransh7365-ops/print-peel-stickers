@@ -20,5 +20,6 @@
 - [x] Add the ten newly uploaded stickers (No Limits bike, M Power, Booktrovert, Record, Percy Jackson spines, Juice Cigarette anime, Sour portrait, Deja Vu cassette, Overthinker verified, We Don't Talk Anymore).
 - [x] Add the ten newly uploaded designs to the posters section only (risk/regret quote, until I win, Supra spec, Spider-Man black suit, Ferrari F1, Porsche Spider-Man, Porsche 911 GT3 spec, no music no life, black hole, King Kohli).
 - [x] Add the ten newly uploaded designs to the sticker catalog (Bugatti Chiron, Lamborghini Huracán STO, guitar, Dhoni, Naruto, bike warning, Virat Kohli, vintage music notes).
+- [x] Add the ten newly uploaded sticker designs (Nami, Makima, skull, typography, flame trail, flaming skull, motorcycle, Hot Wheels car, flaming helmet, Total Eclipse).
 - [x] Remove the unfinished Diwali sale work.
 - [ ] Diagnose and repair current-location checkout and verify guest orders save to Lovable Cloud.

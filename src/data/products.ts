@@ -148,6 +148,16 @@ import narutoTeamSticker1 from "@/assets/naruto-team-sticker-1.jpg.asset.json";
 import dontTouchMyBikeWarningSticker1 from "@/assets/dont-touch-my-bike-warning-sticker-1.jpg.asset.json";
 import viratKohli18Sticker1 from "@/assets/virat-kohli-18-sticker-1.jpg.asset.json";
 import vintageMusicNotesSticker1 from "@/assets/vintage-music-notes-sticker-1.jpg.asset.json";
+import namiOnePieceSticker1 from "@/assets/nami-one-piece-sticker-1.jpg.asset.json";
+import makimaChainsawManSticker1 from "@/assets/makima-chainsaw-man-sticker-1.jpg.asset.json";
+import sadSkullSticker1 from "@/assets/sad-skull-sticker-1.jpg.asset.json";
+import fuckTypographySticker1 from "@/assets/fuck-typography-sticker-1.jpg.asset.json";
+import flameStreakSticker1 from "@/assets/flame-streak-sticker-1.jpg.asset.json";
+import flamingSkullSticker1 from "@/assets/flaming-skull-sticker-1.jpg.asset.json";
+import motorcycleCruiserSticker1 from "@/assets/motorcycle-cruiser-sticker-1.jpg.asset.json";
+import hotWheelsMuscleCarSticker1 from "@/assets/hot-wheels-muscle-car-sticker-1.jpg.asset.json";
+import flamingHelmetSticker1 from "@/assets/flaming-helmet-sticker-1.jpg.asset.json";
+import totalEclipseHeartSticker1 from "@/assets/total-eclipse-heart-sticker-1.jpg.asset.json";
 
 export type Category = "stickers" | "posters";
 
@@ -2240,6 +2250,126 @@ export const PRODUCTS: Product[] = [
     sizes: STICKER_SIZES,
     images: [vintageMusicNotesSticker1.url],
     tags: ["Music", "Musical Notes", "Vintage", "Instrument"],
+    recentlyAdded: true,
+  },
+  {
+    id: "nami-one-piece-sticker-1",
+    name: "Nami Sticker #1",
+    category: "stickers",
+    types: ["anime"],
+    description: STICKER_DESC,
+    price: 10,
+    sizes: STICKER_SIZES,
+    images: [namiOnePieceSticker1.url],
+    tags: ["Nami", "One Piece", "Anime", "Manga"],
+    recentlyAdded: true,
+  },
+  {
+    id: "makima-chainsaw-man-sticker-1",
+    name: "Makima Sticker #1",
+    category: "stickers",
+    types: ["anime"],
+    description: STICKER_DESC,
+    price: 10,
+    sizes: STICKER_SIZES,
+    images: [makimaChainsawManSticker1.url],
+    tags: ["Makima", "Chainsaw Man", "Anime", "Manga"],
+    recentlyAdded: true,
+  },
+  {
+    id: "sad-skull-sticker-1",
+    name: "Sad Skull Sticker #1",
+    category: "stickers",
+    types: ["meme"],
+    description: STICKER_DESC,
+    price: 10,
+    sizes: STICKER_SIZES,
+    images: [sadSkullSticker1.url],
+    tags: ["Skull", "Sad Emoji", "Meme", "Streetwear"],
+    recentlyAdded: true,
+  },
+  {
+    id: "fuck-typography-sticker-1",
+    name: "Fuck Typography Sticker #1",
+    category: "stickers",
+    types: ["typography"],
+    description: STICKER_DESC,
+    price: 10,
+    sizes: STICKER_SIZES,
+    images: [fuckTypographySticker1.url],
+    tags: ["Typography", "Streetwear", "Bold Type"],
+    recentlyAdded: true,
+  },
+  {
+    id: "flame-streak-sticker-1",
+    name: "Flame Streak Sticker #1",
+    category: "stickers",
+    types: ["cars"],
+    description: STICKER_DESC,
+    price: 10,
+    sizes: STICKER_SIZES,
+    images: [flameStreakSticker1.url],
+    tags: ["Flames", "Racing", "Motorcycle", "Cars"],
+    recentlyAdded: true,
+  },
+  {
+    id: "flaming-skull-sticker-1",
+    name: "Flaming Skull Sticker #1",
+    category: "stickers",
+    types: ["cars"],
+    description: STICKER_DESC,
+    price: 10,
+    sizes: STICKER_SIZES,
+    images: [flamingSkullSticker1.url],
+    tags: ["Skull", "Flames", "Biker", "Motorcycle"],
+    recentlyAdded: true,
+  },
+  {
+    id: "motorcycle-cruiser-sticker-1",
+    name: "Motorcycle Cruiser Sticker #1",
+    category: "stickers",
+    types: ["cars"],
+    description: STICKER_DESC,
+    price: 10,
+    sizes: STICKER_SIZES,
+    images: [motorcycleCruiserSticker1.url],
+    tags: ["Motorcycle", "Cruiser", "Biker", "Racing"],
+    recentlyAdded: true,
+  },
+  {
+    id: "hot-wheels-muscle-car-sticker-1",
+    name: "Hot Wheels Muscle Car Sticker #1",
+    category: "stickers",
+    types: ["cars"],
+    description: STICKER_DESC,
+    price: 10,
+    sizes: STICKER_SIZES,
+    images: [hotWheelsMuscleCarSticker1.url],
+    tags: ["Hot Wheels", "Muscle Car", "Cars", "Racing"],
+    recentlyAdded: true,
+  },
+  {
+    id: "flaming-helmet-sticker-1",
+    name: "Flaming Helmet Sticker #1",
+    category: "stickers",
+    types: ["cars"],
+    description: STICKER_DESC,
+    price: 10,
+    sizes: STICKER_SIZES,
+    images: [flamingHelmetSticker1.url],
+    tags: ["Helmet", "Flames", "Motorcycle", "Biker"],
+    recentlyAdded: true,
+  },
+  {
+    id: "total-eclipse-heart-sticker-1",
+    name: "Total Eclipse Of The Heart Sticker #1",
+    category: "stickers",
+    types: ["music"],
+    description: STICKER_DESC,
+    price: 10,
+    sizes: STICKER_SIZES,
+    images: [totalEclipseHeartSticker1.url],
+    tags: ["Total Eclipse", "The Heart", "Music", "Diagram"],
     recentlyAdded: true,
   },
 ];
