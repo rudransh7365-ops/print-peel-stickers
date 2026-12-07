@@ -158,8 +158,27 @@ import motorcycleCruiserSticker1 from "@/assets/motorcycle-cruiser-sticker-1.jpg
 import hotWheelsMuscleCarSticker1 from "@/assets/hot-wheels-muscle-car-sticker-1.jpg.asset.json";
 import flamingHelmetSticker1 from "@/assets/flaming-helmet-sticker-1.jpg.asset.json";
 import totalEclipseHeartSticker1 from "@/assets/total-eclipse-heart-sticker-1.jpg.asset.json";
+import wingedCashSticker1 from "@/assets/winged-cash-sticker-1.jpg.asset.json";
+import mitsuriLoveHashiraSticker1 from "@/assets/mitsuri-love-hashira-sticker-1.jpg.asset.json";
+import rubberBandMoneySticker2 from "@/assets/rubber-band-money-sticker-2.jpg.asset.json";
+import casinoWhiskeyCardsSticker1 from "@/assets/casino-whiskey-cards-sticker-1.jpg.asset.json";
+import moneyTalksSticker1 from "@/assets/money-talks-sticker-1.jpg.asset.json";
+import madeInJapanJdmSticker1 from "@/assets/made-in-japan-jdm-sticker-1.jpg.asset.json";
+import jackDanielsWhiskeySticker1 from "@/assets/jack-daniels-whiskey-sticker-1.jpg.asset.json";
+import bmwMCarSticker1 from "@/assets/bmw-m-car-sticker-1.jpg.asset.json";
+import dontTouchMyCarWarningSticker1 from "@/assets/dont-touch-my-car-warning-sticker-1.jpg.asset.json";
+import pleaseKnockBeforeEnteringSticker1 from "@/assets/please-knock-before-entering-sticker-1.jpg.asset.json";
 
 export type Category = "stickers" | "posters";
+export type ProductBadge =
+  | "BEST SELLER"
+  | "TRENDING"
+  | "EDITOR'S PICK"
+  | "FAN FAVORITE"
+  | "TOP PICK"
+  | "JDM CLASSIC"
+  | "COLLECTOR PICK"
+  | "STAFF PICK";
 
 export type SizeOption = { label: string; price: number };
 
@@ -176,6 +195,7 @@ export type Product = {
   /** first image is the card image. Add more images to this array to extend a product gallery. */
   images: string[];
   tags: string[];
+  badge?: ProductBadge;
   featured?: boolean;
   trending?: boolean;
   bestSeller?: boolean;
@@ -2370,6 +2390,136 @@ export const PRODUCTS: Product[] = [
     sizes: STICKER_SIZES,
     images: [totalEclipseHeartSticker1.url],
     tags: ["Total Eclipse", "The Heart", "Music", "Diagram"],
+    recentlyAdded: true,
+  },
+  {
+    id: "winged-cash-sticker-1",
+    name: "Winged Cash Sticker #1",
+    category: "stickers",
+    types: ["meme", "minimal"],
+    description: STICKER_DESC,
+    price: 10,
+    sizes: STICKER_SIZES,
+    images: [wingedCashSticker1.url],
+    tags: ["Money", "Cash", "Wings", "Hustle"],
+    badge: "TRENDING",
+    recentlyAdded: true,
+  },
+  {
+    id: "mitsuri-love-hashira-sticker-1",
+    name: "Mitsuri Love Hashira Sticker #1",
+    category: "stickers",
+    types: ["anime"],
+    description: STICKER_DESC,
+    price: 10,
+    sizes: STICKER_SIZES,
+    images: [mitsuriLoveHashiraSticker1.url],
+    tags: ["Anime", "Mitsuri", "Demon Slayer", "Love Hashira"],
+    badge: "FAN FAVORITE",
+    recentlyAdded: true,
+  },
+  {
+    id: "rubber-band-money-sticker-2",
+    name: "Rubber-Banded Money Stack Sticker #2",
+    category: "stickers",
+    types: ["meme"],
+    description: STICKER_DESC,
+    price: 10,
+    sizes: STICKER_SIZES,
+    images: [rubberBandMoneySticker2.url],
+    tags: ["Money", "Cash", "Stack", "Hustle"],
+    badge: "BEST SELLER",
+    recentlyAdded: true,
+  },
+  {
+    id: "casino-whiskey-cards-sticker-1",
+    name: "Casino Night Sticker #1",
+    category: "stickers",
+    types: ["meme"],
+    description: STICKER_DESC,
+    price: 10,
+    sizes: STICKER_SIZES,
+    images: [casinoWhiskeyCardsSticker1.url],
+    tags: ["Casino", "Poker", "Cards", "Whiskey", "Dice"],
+    badge: "EDITOR'S PICK",
+    recentlyAdded: true,
+  },
+  {
+    id: "money-talks-sticker-1",
+    name: "Money Talks Sticker #1",
+    category: "stickers",
+    types: ["typography", "meme"],
+    description: STICKER_DESC,
+    price: 10,
+    sizes: STICKER_SIZES,
+    images: [moneyTalksSticker1.url],
+    tags: ["Money", "Finance", "Newspaper", "Typography"],
+    badge: "TOP PICK",
+    recentlyAdded: true,
+  },
+  {
+    id: "made-in-japan-jdm-sticker-1",
+    name: "Made in Japan JDM Sticker #1",
+    category: "stickers",
+    types: ["cars", "typography"],
+    description: STICKER_DESC,
+    price: 10,
+    sizes: STICKER_SIZES,
+    images: [madeInJapanJdmSticker1.url],
+    tags: ["Cars", "JDM", "Japan", "Racing"],
+    badge: "JDM CLASSIC",
+    recentlyAdded: true,
+  },
+  {
+    id: "jack-daniels-whiskey-sticker-1",
+    name: "Whiskey Bottle Sticker #1",
+    category: "stickers",
+    types: ["minimal"],
+    description: STICKER_DESC,
+    price: 10,
+    sizes: STICKER_SIZES,
+    images: [jackDanielsWhiskeySticker1.url],
+    tags: ["Whiskey", "Bottle", "Classic", "Typography"],
+    badge: "COLLECTOR PICK",
+    recentlyAdded: true,
+  },
+  {
+    id: "bmw-m-car-sticker-1",
+    name: "BMW M Car Sticker #1",
+    category: "stickers",
+    types: ["cars"],
+    description: STICKER_DESC,
+    price: 10,
+    sizes: STICKER_SIZES,
+    images: [bmwMCarSticker1.url],
+    tags: ["BMW", "M Power", "Cars", "Sports Car"],
+    badge: "TRENDING",
+    recentlyAdded: true,
+  },
+  {
+    id: "dont-touch-my-car-warning-sticker-1",
+    name: "Don't Touch My Car Sticker #1",
+    category: "stickers",
+    types: ["cars", "typography"],
+    description: STICKER_DESC,
+    price: 10,
+    sizes: STICKER_SIZES,
+    images: [dontTouchMyCarWarningSticker1.url],
+    tags: ["Cars", "Warning", "Funny", "Typography"],
+    badge: "BEST SELLER",
+    recentlyAdded: true,
+  },
+  {
+    id: "please-knock-before-entering-sticker-1",
+    name: "Please Knock Before Entering Sticker #1",
+    category: "stickers",
+    types: ["typography"],
+    description: STICKER_DESC,
+    price: 10,
+    sizes: STICKER_SIZES,
+    images: [pleaseKnockBeforeEnteringSticker1.url],
+    tags: ["Please Knock", "Door Sign", "Funny", "Typography"],
+    badge: "STAFF PICK",
     recentlyAdded: true,
   },
 ];

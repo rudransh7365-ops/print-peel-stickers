@@ -11,3 +11,4 @@
 - Google Maps address lookups (autocomplete, details, reverse geocode) run only in signed-in server functions in src/lib/maps.functions.ts via the connector gateway — billable calls must never be public or browser-side.
 
 - Orders are stored in the Lovable Cloud database table `public.orders` (guest checkout inserts with the anon key under RLS INSERT policies); do not reintroduce hardcoded fallback credentials or a differently-named table.
+- Product-card marketing labels are explicit optional product metadata rendered with semantic theme tokens; avoid scarcity claims unless stock data supports them.

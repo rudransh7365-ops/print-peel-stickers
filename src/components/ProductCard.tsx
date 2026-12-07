@@ -1,10 +1,22 @@
 import { Link } from "@tanstack/react-router";
 import { Heart, Plus } from "lucide-react";
-import type { Product } from "@/data/products";
+import type { Product, ProductBadge } from "@/data/products";
 import { formatPrice } from "@/lib/config";
 import { useStore } from "@/lib/store";
 
+const EXPLICIT_BADGE_STYLES: Record<ProductBadge, string> = {
+  "BEST SELLER": "bg-accent text-accent-foreground",
+  TRENDING: "bg-neon-blue text-ink",
+  "EDITOR'S PICK": "bg-neon-purple text-accent-foreground",
+  "FAN FAVORITE": "bg-neon-green text-ink",
+  "TOP PICK": "bg-accent text-accent-foreground",
+  "JDM CLASSIC": "bg-ink text-background",
+  "COLLECTOR PICK": "bg-neon-purple text-accent-foreground",
+  "STAFF PICK": "bg-neon-blue text-ink",
+};
+
 function badgeOf(p: Product) {
+  if (p.badge) return { label: p.badge, cls: EXPLICIT_BADGE_STYLES[p.badge] };
   if (p.bestSeller) return { label: "BEST SELLER", cls: "bg-accent text-accent-foreground" };
   if (p.trending) return { label: "TRENDING", cls: "bg-neon-blue text-ink" };
   if (p.limited) return { label: "LIMITED", cls: "bg-neon-purple text-white" };
