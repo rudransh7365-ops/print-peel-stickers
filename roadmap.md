@@ -22,5 +22,6 @@
 - [x] Add the ten newly uploaded designs to the sticker catalog (Bugatti Chiron, Lamborghini Huracán STO, guitar, Dhoni, Naruto, bike warning, Virat Kohli, vintage music notes).
 - [x] Add the ten newly uploaded sticker designs (Nami, Makima, skull, typography, flame trail, flaming skull, motorcycle, Hot Wheels car, flaming helmet, Total Eclipse).
 - [x] Add ten new sticker images with varied product badges.
+- [ ] Add the new PDF artwork to stickers only, and the nine standalone images to posters only.
 - [x] Remove the unfinished Diwali sale work.
 - [ ] Diagnose and repair current-location checkout and verify guest orders save to Lovable Cloud.
