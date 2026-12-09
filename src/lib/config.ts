@@ -19,9 +19,10 @@ export const CURRENCY = "₹";
 
 export const formatPrice = (n: number) => `${CURRENCY}${n}`;
 
-/** We deliver nationwide across India. */
-export function isServiceableCity(_city: string): boolean {
-  return true;
+/** Only Gwalior/GWL is currently serviceable. */
+export function isServiceableCity(city: string): boolean {
+  const lower = city.trim().toLowerCase();
+  return lower.includes("gwl") || lower.includes("gwalior");
 }
 
 /** Returns the delivery fee based on the customer's city. */

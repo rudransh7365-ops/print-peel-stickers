@@ -5,7 +5,9 @@ import { toast } from "sonner";
 import { DELIVERY_FEE_STANDARD, formatPrice, deliveryFeeForCity } from "@/lib/config";
 import { downloadReceipt, formatOrderDate, printReceipt } from "@/lib/orders";
 import { orderWhatsAppMessage, openWhatsApp } from "@/lib/whatsapp";
+import { isServiceableCity } from "@/lib/config";
 import { useStore, type CustomerProfile, type OrderRecord } from "@/lib/store";
+import { supabase } from "@/integrations/supabase/client";
 import ronaldoManUtdImg from "@/assets/ronaldo.png";
 import wastedImg from "@/assets/wasted.png";
 import fetsLuckImg from "@/assets/fets_luck.png";
@@ -62,13 +64,14 @@ function CheckoutPage() {
     if (profile) setDetails(profile);
   }, [profile]);
 
-  const handleSubmit = (event: React.FormEvent) => {
+  const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
     const required: [string, string | undefined][] = [
       ["First name", details.firstName],
       ["Phone", details.phone],
       ["Email", details.email],
       ["Address", details.address],
+      ["House / flat number and landmark", details.landmark],
       ["City", details.city],
       ["State", details.state],
       ["PIN code", details.pincode],
@@ -82,8 +85,30 @@ function CheckoutPage() {
       toast.error("Please enter a valid 10-digit phone number");
       return;
     }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(details.email.trim())) {
+      toast.error("Please enter a valid email address");
+      return;
+    }
     if (!/^\d{6}$/.test(String(details.pincode).trim())) {
       toast.error("Please enter a valid 6-digit PIN code");
+      return;
+    }
+    if (details.firstName.trim().length + details.lastName.trim().length > 200) {
+      toast.error("Please shorten the customer name to 200 characters or fewer");
+      return;
+    }
+    if (details.email.trim().length > 254) {
+      toast.error("Please shorten the email address to 254 characters or fewer");
+      return;
+    }
+    if (`${details.phone.replace(/\D/g, "").slice(-10)}`.length < 10) {
+      toast.error("Please enter a valid 10-digit phone number");
+      return;
+    }
+    if (!isServiceableCity(details.city)) {
+      toast.error("We are not servicing this area yet", {
+        description: "We will be available in your area soon. We currently deliver in Gwalior.",
+      });
       return;
     }
     if (!gps) {
@@ -97,45 +122,96 @@ function CheckoutPage() {
       return;
     }
 
-    setSubmitting(true);
-    const orderId = `PP-${Date.now().toString().slice(-6)}`;
+    const orderId = window.crypto.randomUUID();
     const mapsLink = `https://www.google.com/maps?q=${gps.lat},${gps.lon}`;
-    const baseDelivery = details.city ? deliveryFeeForCity(details.city) : DELIVERY_FEE_STANDARD;
+    const normalizedDetails: CustomerProfile = {
+      ...details,
+      firstName: details.firstName.trim(),
+      lastName: details.lastName.trim(),
+      phone: details.phone.replace(/\D/g, "").slice(-10),
+      email: details.email.trim(),
+      address: details.address.trim(),
+      landmark: details.landmark.trim(),
+      city: details.city.trim(),
+      state: details.state.trim(),
+      pincode: details.pincode.trim(),
+    };
+    const customerName = `${normalizedDetails.firstName} ${normalizedDetails.lastName}`.trim();
+    const fullAddress = [normalizedDetails.address, normalizedDetails.landmark]
+      .filter(Boolean)
+      .join(", ");
+    if (fullAddress.length > 500) {
+      toast.error("Please shorten your delivery address to 500 characters or fewer");
+      return;
+    }
+    const baseDelivery = normalizedDetails.city
+      ? deliveryFeeForCity(normalizedDetails.city)
+      : DELIVERY_FEE_STANDARD;
     const delivery = freeDelivery ? 0 : baseDelivery;
     const total = subtotal + delivery;
-
-    const message = orderWhatsAppMessage(
-      orderId,
-      cart,
-      details,
-      subtotal,
-      delivery,
-      total,
-      mapsLink,
-      paymentMethod,
-      notes,
-    );
-
-    openWhatsApp(message);
-
-    const next: OrderRecord = {
-      id: orderId,
-      date: new Date().toISOString(),
-      items: cart.map((item) => ({ ...item })),
-      customer: details,
-      subtotal,
-      delivery,
-      tax: 0,
-      total,
-    };
-    saveProfile(details);
-    saveOrder(next);
-    setOrder(next);
-    clearCart();
-    toast.success("Opening WhatsApp…", {
-      description: "Tap send in WhatsApp to complete your order.",
+    const itemsJson = JSON.stringify({
+      order_notes: notes.trim() || null,
+      items: cart.map((item) => ({
+        name: item.name,
+        size: item.size,
+        quantity: item.qty,
+        unit_price: item.price,
+        line_total: item.price * item.qty,
+      })),
     });
-    setSubmitting(false);
+    if (itemsJson.length > 10000) {
+      toast.error("This order contains too much detail to save. Please contact us for help.");
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const { error } = await supabase.from("orders").insert({
+        id: orderId,
+        customer_name: customerName,
+        phone_no: normalizedDetails.phone,
+        email: normalizedDetails.email,
+        address: fullAddress,
+        google_maps_link: mapsLink,
+        city: normalizedDetails.city,
+        state: normalizedDetails.state,
+        pincode: normalizedDetails.pincode,
+        items: itemsJson,
+        subtotal,
+        delivery_charge: delivery,
+        total,
+        payment_method: paymentMethod,
+        is_free_delivery: freeDelivery,
+      });
+
+      if (error) {
+        console.error("Order insertion error:", error);
+        toast.error("Could not save your order", { description: error.message });
+        return;
+      }
+
+      const next: OrderRecord = {
+        id: orderId,
+        date: new Date().toISOString(),
+        items: cart.map((item) => ({ ...item })),
+        customer: normalizedDetails,
+        subtotal,
+        delivery,
+        tax: 0,
+        total,
+      };
+      saveProfile(normalizedDetails);
+      saveOrder(next);
+      setOrder(next);
+      clearCart();
+      toast.success("Order saved successfully", { description: `Order ID: ${orderId}` });
+    } catch (error) {
+      console.error("Order insertion error:", error);
+      const message = error instanceof Error ? error.message : String(error);
+      toast.error("Could not save your order", { description: message });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const useCurrentLocation = () => {
@@ -152,9 +228,17 @@ function CheckoutPage() {
           description: "Your exact map pin is saved for the order.",
         });
       },
-      () => {
+      (error) => {
         setLocating(false);
-        toast.error("Please allow location access to use this");
+        const message =
+          error.code === error.PERMISSION_DENIED
+            ? "Allow location access in your browser settings, then try again."
+            : error.code === error.POSITION_UNAVAILABLE
+              ? "Your device could not determine your location. Check GPS and try again."
+              : error.code === error.TIMEOUT
+                ? "Location lookup timed out. Please try again."
+                : "Unable to get your location. Please try again.";
+        toast.error("Could not capture your location", { description: message });
       },
       { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 },
     );
@@ -163,7 +247,9 @@ function CheckoutPage() {
   const baseDelivery = details.city ? deliveryFeeForCity(details.city) : DELIVERY_FEE_STANDARD;
   const delivery = freeDelivery ? 0 : baseDelivery;
   const total = subtotal + delivery;
-  const locationCaptured = gps !== null;
+  const locationCaptured =
+    gps !== null && Number.isFinite(gps.lat) && Number.isFinite(gps.lon);
+  const serviceable = isServiceableCity(details.city);
   const field =
     "w-full border-4 border-ink bg-paper px-4 py-3 text-sm font-bold outline-none focus:border-accent";
   const customImages = (order?.items ?? cart).filter((item) => item.custom?.imageDataUrl);
@@ -242,7 +328,7 @@ function CheckoutPage() {
             }}
             className="border-4 border-ink bg-neon-green px-5 py-3 font-mono text-[10px] font-extrabold tracking-widest uppercase hard-shadow press"
           >
-            Re-send on WhatsApp
+            Message us on WhatsApp
           </button>
           <button
             type="button"
@@ -315,12 +401,11 @@ function CheckoutPage() {
           </div>
           <div>
             <h2 id="payment-title" className="mb-2 text-2xl uppercase">
-              Order via WhatsApp
+              Order details
             </h2>
             <p className="max-w-2xl text-sm font-bold leading-relaxed">
-              Fill in your delivery details and tap "Place order" — we'll open WhatsApp with your
-              order details pre-filled. Just hit send and we'll confirm your order and share payment
-              instructions.
+              Your order is saved securely when you place it. You can message us on WhatsApp
+              afterward if you need help.
             </p>
             <p className="mt-3 flex items-center gap-2 font-mono text-[10px] font-extrabold tracking-widest uppercase">
               No cash on delivery · Personal support · Quick confirmation
@@ -441,6 +526,12 @@ function CheckoutPage() {
               ))}
             </select>
           </label>
+          {details.city.trim() && !serviceable && (
+            <p className="sm:col-span-2 border-2 border-dashed border-ink bg-accent/10 px-4 py-3 font-mono text-[10px] font-extrabold tracking-widest uppercase text-accent">
+              We are not servicing {details.city.trim()} yet. We will be available in your area
+              soon. Orders are currently delivered in Gwalior.
+            </p>
+          )}
           {!locationCaptured && (
             <p className="sm:col-span-2 border-2 border-dashed border-ink bg-accent/10 px-4 py-3 font-mono text-[10px] font-extrabold tracking-widest uppercase text-accent">
               Location pin required — please tap "Use my current location" above so we can deliver to your exact address.
@@ -448,14 +539,10 @@ function CheckoutPage() {
           )}
           <button
             type="submit"
-            disabled={submitting || !locationCaptured}
+            disabled={submitting || !locationCaptured || !serviceable}
             className="w-full border-4 border-ink bg-accent px-6 py-5 font-display text-2xl text-accent-foreground uppercase hard-shadow press sm:col-span-2 disabled:opacity-60 disabled:cursor-not-allowed"
           >
-            {submitting
-              ? "Opening WhatsApp…"
-              : locationCaptured
-                ? "Place order on WhatsApp"
-                : "Share location to continue"}
+            {submitting ? "Saving order…" : locationCaptured ? "Place order" : "Share location to continue"}
           </button>
         </form>
         <aside className="h-fit border-4 border-ink bg-paper p-6 hard-shadow lg:sticky lg:top-28">
