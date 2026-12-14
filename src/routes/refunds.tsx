@@ -38,10 +38,10 @@ function RefundsPage() {
             printed on demand, once production has begun the order cannot be cancelled or modified.
             To request a cancellation, contact us at{" "}
             <a
-              href="mailto:printandpeel@gmail.com"
+              href="mailto:printandpeel521@gmail.com"
               className="font-extrabold text-accent underline"
             >
-              printandpeel@gmail.com
+              printandpeel521@gmail.com
             </a>{" "}
             as soon as possible after placing your order.
           </p>
@@ -57,10 +57,10 @@ function RefundsPage() {
             <li>
               Email us at{" "}
               <a
-                href="mailto:printandpeel@gmail.com"
+                href="mailto:printandpeel521@gmail.com"
                 className="font-extrabold text-accent underline"
               >
-                printandpeel@gmail.com
+                printandpeel521@gmail.com
               </a>{" "}
               within 48 hours of receiving your order.
             </li>
@@ -100,10 +100,10 @@ function RefundsPage() {
           <p className="font-medium text-muted-foreground">
             For any cancellation, refund or return queries, email us at{" "}
             <a
-              href="mailto:printandpeel@gmail.com"
+              href="mailto:printandpeel521@gmail.com"
               className="font-extrabold text-accent underline"
             >
-              printandpeel@gmail.com
+              printandpeel521@gmail.com
             </a>
             . We aim to respond within 24 hours.
           </p>

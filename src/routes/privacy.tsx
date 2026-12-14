@@ -91,7 +91,7 @@ function PrivacyPage() {
           <h2 className="mb-3 text-xl font-extrabold">6. Your Rights</h2>
           <p className="font-medium text-muted-foreground">
             You have the right to request access to, correction of, or deletion of your personal
-            data at any time. To exercise these rights, contact us at printandpeel@gmail.com.
+            data at any time. To exercise these rights, contact us at printandpeel521@gmail.com.
           </p>
         </section>
 
@@ -101,10 +101,10 @@ function PrivacyPage() {
             If you have any questions about this Privacy Policy or how we handle your data, email us
             at{" "}
             <a
-              href="mailto:printandpeel@gmail.com"
+              href="mailto:printandpeel521@gmail.com"
               className="font-extrabold text-accent underline"
             >
-              printandpeel@gmail.com
+              printandpeel521@gmail.com
             </a>
             .
           </p>

@@ -73,10 +73,10 @@ function ShippingPage() {
             you have not received tracking details within 48 hours of your order confirmation,
             please contact us at{" "}
             <a
-              href="mailto:printandpeel@gmail.com"
+              href="mailto:printandpeel521@gmail.com"
               className="font-extrabold text-accent underline"
             >
-              printandpeel@gmail.com
+              printandpeel521@gmail.com
             </a>
             .
           </p>
@@ -97,10 +97,10 @@ function ShippingPage() {
           <p className="font-medium text-muted-foreground">
             For any shipping-related queries, email us at{" "}
             <a
-              href="mailto:printandpeel@gmail.com"
+              href="mailto:printandpeel521@gmail.com"
               className="font-extrabold text-accent underline"
             >
-              printandpeel@gmail.com
+              printandpeel521@gmail.com
             </a>
             .
           </p>

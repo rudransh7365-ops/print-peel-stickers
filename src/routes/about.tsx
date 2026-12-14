@@ -46,6 +46,18 @@ function AboutPage() {
           Got your own artwork? Upload it in the Custom section and we&apos;ll print it. Every order
           is confirmed personally before it goes to print.
         </p>
+        <p className="mt-8 border-l-4 border-accent pl-4 text-sm font-bold">
+          Founded by Rudransh Gupta
+          <span className="mt-1 block text-xs font-medium text-muted-foreground">
+            Questions? Reach us at{" "}
+            <a
+              href="mailto:printandpeel521@gmail.com"
+              className="underline hover:text-accent"
+            >
+              printandpeel521@gmail.com
+            </a>
+          </span>
+        </p>
         <button
           type="button"
           onClick={() => openWhatsApp(enquiryMessage())}

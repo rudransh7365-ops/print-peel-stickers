@@ -88,17 +88,17 @@ export function Footer() {
               Place Order
             </Link>
             <a
-              href="mailto:printandpeel@gmail.com"
+              href="mailto:printandpeel521@gmail.com"
               className="block text-[11px] font-extrabold uppercase text-white/60 hover:text-white"
             >
-              printandpeel@gmail.com
+              printandpeel521@gmail.com
             </a>
             <p className="text-[11px] font-medium text-white/40">Gwalior, Madhya Pradesh, India</p>
           </div>
         </div>
 
         <p className="border-t border-white/15 pt-8 font-mono text-[9px] tracking-widest uppercase text-white/35">
-          © {new Date().getFullYear()} PRINT&amp;PEEL
+          © {new Date().getFullYear()} PRINT&amp;PEEL · Founded by Rudransh Gupta
         </p>
       </div>
     </footer>

@@ -111,10 +111,10 @@ function TermsPage() {
           <p className="font-medium text-muted-foreground">
             Questions about these terms? Email us at{" "}
             <a
-              href="mailto:printandpeel@gmail.com"
+              href="mailto:printandpeel521@gmail.com"
               className="font-extrabold text-accent underline"
             >
-              printandpeel@gmail.com
+              printandpeel521@gmail.com
             </a>
             .
           </p>
