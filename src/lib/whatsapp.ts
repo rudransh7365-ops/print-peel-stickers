@@ -26,7 +26,7 @@ export function orderWhatsAppMessage(
   const items = cart
     .map(
       (item, i) =>
-        `${i + 1}. ${item.name} — ${item.size} × ${item.qty} = ${formatPrice(item.price * item.qty)}`,
+        `${i + 1}. ${item.name} — ${item.size}${item.finish ? ` · ${item.finish} (₹${item.price})` : ""} × ${item.qty} = ${formatPrice(item.price * item.qty)}`,
     )
     .join("\n");
 

@@ -70,6 +70,7 @@ function CartPage() {
                   <h2 className="truncate text-lg">{item.name}</h2>
                   <p className="font-mono text-[10px] tracking-widest uppercase text-muted-foreground">
                     {item.size}
+                    {item.finish && ` · ${item.finish}`}
                     {item.custom && ` · ${item.custom.shape}`}
                   </p>
                   {item.custom?.instructions && (

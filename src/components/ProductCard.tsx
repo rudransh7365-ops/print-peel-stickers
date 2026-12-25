@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { Heart, Plus } from "lucide-react";
+import { useState } from "react";
 import type { Product, ProductBadge } from "@/data/products";
-import { formatPrice } from "@/lib/config";
+import { formatPrice, STICKER_FINISHES, stickerPriceForFinish, type StickerFinish } from "@/lib/config";
 import { useStore } from "@/lib/store";
 
 const EXPLICIT_BADGE_STYLES: Record<ProductBadge, string> = {
@@ -35,12 +36,17 @@ export function ProductCard({
   selectedSize?: string | null;
 }) {
   const { addToCart, toggleWishlist, isWishlisted } = useStore();
+  const [finishIdx, setFinishIdx] = useState(0);
+  const isSticker = product.category === "stickers";
+  const finish = isSticker ? STICKER_FINISHES[finishIdx] : undefined;
   const badge = badgeOf(product);
   const saved = isWishlisted(product.id);
   const size = selectedSize
     ? (product.sizes.find((s) => s.label === selectedSize) ?? product.sizes[0])
     : product.sizes[0];
   if (!size) return null;
+
+  const unitPrice = finish ? stickerPriceForFinish(size.price, finish.label) : size.price;
 
   return (
     <article className="group relative">
@@ -82,6 +88,28 @@ export function ProductCard({
           />
         </Link>
 
+        {finish && (
+          <div className="flex border-t-2 border-ink" role="group" aria-label="Choose finish">
+            {STICKER_FINISHES.map((option, i) => {
+              const active = i === finishIdx;
+              return (
+                <button
+                  key={option.label}
+                  type="button"
+                  onClick={() => setFinishIdx(i)}
+                  aria-pressed={active}
+                  className={`flex-1 border-ink px-1 py-2 font-mono text-[9px] font-extrabold tracking-widest uppercase transition-colors ${
+                    i > 0 ? "border-l-2" : ""
+                  } ${active ? "bg-ink text-white" : "bg-white hover:bg-paper"}`}
+                >
+                  {option.label.replace("Vinyl ", "")} · ₹
+                  {stickerPriceForFinish(size.price, option.label)}
+                </button>
+              );
+            })}
+          </div>
+        )}
+
         <button
           type="button"
           onClick={() =>
@@ -90,8 +118,9 @@ export function ProductCard({
               name: product.name,
               image: product.images[0],
               size: size.label,
-              price: size.price,
+              price: unitPrice,
               qty: 1,
+              finish: finish?.label,
             })
           }
           className="absolute right-2 bottom-2 grid size-10 place-items-center border-2 border-ink bg-accent text-accent-foreground hard-shadow-sm press md:opacity-0 md:group-hover:opacity-100"
@@ -107,7 +136,8 @@ export function ProductCard({
       <p
         className={`font-mono text-xs font-bold ${dark ? "text-white/60" : "text-muted-foreground"}`}
       >
-        {formatPrice(size.price)}
+        {formatPrice(unitPrice)}
+        {finish && <span className="opacity-60"> · {finish.label.replace("Vinyl ", "")}</span>}
         {product.sizes.length > 1 && <span className="opacity-60"> +</span>}
       </p>
     </article>

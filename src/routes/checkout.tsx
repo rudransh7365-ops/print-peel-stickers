@@ -268,7 +268,8 @@ function CheckoutPage() {
             {order.items.map((item) => (
               <li key={item.key} className="flex justify-between gap-4">
                 <span>
-                  {item.name} · {item.size} × {item.qty}
+                  {item.name} · {item.size}
+                  {item.finish ? ` · ${item.finish}` : ""} × {item.qty}
                 </span>
                 <span>{formatPrice(item.price * item.qty)}</span>
               </li>
@@ -551,7 +552,8 @@ function CheckoutPage() {
             {cart.map((item) => (
               <li key={item.key} className="flex justify-between gap-3">
                 <span>
-                  {item.name} · {item.size} × {item.qty}
+                  {item.name} · {item.size}
+                  {item.finish ? ` · ${item.finish}` : ""} × {item.qty}
                 </span>
                 <span>{formatPrice(item.price * item.qty)}</span>
               </li>

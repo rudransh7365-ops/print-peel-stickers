@@ -19,6 +19,8 @@ export type CartItem = {
   size: string;
   price: number;
   qty: number;
+  /** sticker finish; undefined for posters and custom items */
+  finish?: "Vinyl Matte" | "Vinyl Glossy" | undefined;
   custom?: {
     shape: string;
     size: string;
@@ -126,7 +128,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const addToCart = useCallback((item: Omit<CartItem, "key"> & { key?: string }) => {
     const key =
-      item.key ?? (item.custom ? `custom-${Date.now()}` : `${item.productId}-${item.size}`);
+      item.key ??
+      (item.custom
+        ? `custom-${Date.now()}`
+        : `${item.productId}-${item.size}${item.finish ? `-${item.finish}` : ""}`);
     setCart((prev) => {
       const existing = prev.find((i) => i.key === key);
       if (existing) {

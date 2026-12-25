@@ -19,6 +19,34 @@ export const CURRENCY = "₹";
 
 export const formatPrice = (n: number) => `${CURRENCY}${n}`;
 
+/** Sticker finish options. Posters are unaffected. */
+export const FINISH_MATTE_PRICE = 10;
+export const FINISH_GLOSSY_PRICE = 12;
+
+export type StickerFinish = "Vinyl Matte" | "Vinyl Glossy";
+
+export const STICKER_FINISHES: {
+  label: StickerFinish;
+  price: number;
+  tagline: string;
+}[] = [
+  { label: "Vinyl Matte", price: FINISH_MATTE_PRICE, tagline: "Matte (Non-glare, soft finish)" },
+  {
+    label: "Vinyl Glossy",
+    price: FINISH_GLOSSY_PRICE,
+    tagline: "Glossy (Shiny, high-reflection finish)",
+  },
+];
+
+/** Final unit price for a sticker line, given its finish. */
+export function stickerPriceForFinish(basePrice: number, finish: StickerFinish): number {
+  return finish === "Vinyl Glossy" ? basePrice + 2 : basePrice;
+}
+
+export function finishTagline(finish: StickerFinish): string {
+  return STICKER_FINISHES.find((f) => f.label === finish)?.tagline ?? finish;
+}
+
 /** Only Gwalior/GWL is currently serviceable. */
 export function isServiceableCity(city: string): boolean {
   const lower = city.trim().toLowerCase();

@@ -2,7 +2,12 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Heart, Minus, Plus } from "lucide-react";
 import { useEffect, useState } from "react";
 import { PRODUCTS, getProduct } from "@/data/products";
-import { formatPrice, FREE_DELIVERY_THRESHOLD } from "@/lib/config";
+import {
+  formatPrice,
+  FREE_DELIVERY_THRESHOLD,
+  STICKER_FINISHES,
+  stickerPriceForFinish,
+} from "@/lib/config";
 import { useStore } from "@/lib/store";
 import { ProductCard } from "@/components/ProductCard";
 import { StickerSizeConfirmation } from "@/components/StickerSizeConfirmation";
@@ -54,17 +59,24 @@ function ProductPage() {
   const { addToCart, toggleWishlist, isWishlisted, pushRecent } = useStore();
   const [image, setImage] = useState(0);
   const [sizeIdx, setSizeIdx] = useState(0);
+  const [finishIdx, setFinishIdx] = useState(0);
   const [qty, setQty] = useState(1);
+  const isSticker = product.category === "stickers";
 
   useEffect(() => {
     setImage(0);
     setSizeIdx(0);
+    setFinishIdx(0);
     setQty(1);
     pushRecent(product.id);
   }, [product.id, pushRecent]);
 
   const size = product.sizes[sizeIdx] ?? product.sizes[0];
   if (!size) return null;
+  const finish = isSticker ? STICKER_FINISHES[finishIdx] : undefined;
+  const unitPrice = finish
+    ? stickerPriceForFinish(size.price, finish.label)
+    : size.price;
   const saved = isWishlisted(product.id);
   const related = PRODUCTS.filter(
     (p) => p.id !== product.id && p.types.some((t) => product.types.includes(t)),
@@ -127,7 +139,7 @@ function ProductPage() {
           </div>
 
           <h1 className="mb-3 text-5xl sm:text-6xl">{product.name}</h1>
-          <p className="mb-6 font-mono text-2xl font-extrabold">{formatPrice(size.price)}</p>
+          <p className="mb-6 font-mono text-2xl font-extrabold">{formatPrice(unitPrice)}</p>
           <p className="mb-8 max-w-md text-sm font-medium text-muted-foreground">
             {product.description}
           </p>
@@ -159,6 +171,42 @@ function ProductPage() {
               selectedIndex={sizeIdx}
               onSelect={setSizeIdx}
             />
+          )}
+
+          {finish && (
+            <fieldset className="mb-6">
+              <legend className="mb-3 font-mono text-[10px] font-extrabold tracking-widest uppercase">
+                Finish
+              </legend>
+              <div className="grid gap-2 sm:grid-cols-2">
+                {STICKER_FINISHES.map((option, i) => {
+                  const active = i === finishIdx;
+                  return (
+                    <button
+                      key={option.label}
+                      type="button"
+                      onClick={() => setFinishIdx(i)}
+                      aria-pressed={active}
+                      className={`relative border-4 p-3 text-left hard-shadow-sm press transition-colors ${
+                        active ? "border-accent bg-neon-green" : "border-ink bg-white"
+                      }`}
+                    >
+                      <span className="flex items-center justify-between gap-2">
+                        <span className="font-mono text-[11px] font-extrabold tracking-widest uppercase">
+                          {option.label}
+                        </span>
+                        <span className="border-2 border-ink bg-white px-1.5 py-0.5 font-mono text-[9px] font-extrabold">
+                          ₹{stickerPriceForFinish(size.price, option.label)}
+                        </span>
+                      </span>
+                      <span className="mt-1 block text-[11px] font-bold text-muted-foreground">
+                        {option.tagline}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </fieldset>
           )}
 
           <div className="mb-8 flex items-center gap-4">
@@ -195,8 +243,9 @@ function ProductPage() {
                   name: product.name,
                   image: product.images[0],
                   size: size.label,
-                  price: size.price,
+                  price: unitPrice,
                   qty,
+                  finish: finish?.label,
                 })
               }
               className="flex-1 border-4 border-ink bg-accent px-6 py-4 font-display text-2xl text-accent-foreground uppercase hard-shadow press"
